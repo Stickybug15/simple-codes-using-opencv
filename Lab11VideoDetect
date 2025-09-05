@@ -1,0 +1,17 @@
+import cv2
+
+person_detection =cv2.CascadeClassifier('haarcascade_fullbody.xml')
+cap = cv2.VideoCapture('walking.webm')
+success, frame = cap.read()
+while success:
+    #performm object detection
+    #detector works on grayscale images
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    people = person_detection.detectMultiScale(gray, 1.3, 5)
+    #boz the detected objecs in frame
+    for (x,y,w,h) in people:
+        cv2.rectangle(frame,(x,y),(x+w,y+h),(255,0,0),3)
+
+    cv2.imshow('walking.webm detection', frame)
+    cv2.waitKey(1)
+    success, frame = cap.read()
