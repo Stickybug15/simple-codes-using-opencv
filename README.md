@@ -1,1 +1,1 @@
-#Simple code using opencv
+#Simple codes using Opencv
